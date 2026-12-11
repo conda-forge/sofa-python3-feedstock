@@ -21,7 +21,7 @@ source:
         - patches/0001-hotfix-for-libpython-linking-on-macOS.patch
 
 build:
-  number: 2
+  number: 3
   files:
     # SofaPython3 has a weird conception of each module, both
     # as a python binding module and a SOFA component (which contain CMake config files),
@@ -79,6 +79,16 @@ tests:
         - SofaRuntime
         - SofaTypes
         - SofaExporter
+  # Imports alone do not show the bindings work: step a small scene, driving it
+  # from a Python Controller and reading state back through numpy.
+  - script:
+      - python run_test_sofapython3.py
+    files:
+      recipe:
+        - run_test_sofapython3.py
+    requirements:
+      run:
+        - numpy
   - script:
       - cmake-package-check SofaPython3
     requirements:
