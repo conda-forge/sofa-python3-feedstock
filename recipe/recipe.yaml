@@ -19,9 +19,11 @@ source:
     - if: osx
       then:
         - patches/0001-hotfix-for-libpython-linking-on-macOS.patch
+        # Makes runSofa load libpython along with the plugin.
+        - patches/0002-load-libpython-on-macOS.patch
 
 build:
-  number: 4
+  number: 5
   files:
     # SofaPython3 has a weird conception of each module, both
     # as a python binding module and a SOFA component (which contain CMake config files),
@@ -58,7 +60,9 @@ requirements:
     - sofa-gl ${{ major_minor }}.*
     - eigen
     - python
-    - if: linux
+    # SofaPython3 embeds an interpreter. python no longer depends on libpython from 3.15.
+    # The library is in the python package on Windows.
+    - if: unix
       then:
         - libpython
     - numpy
@@ -92,6 +96,26 @@ tests:
     requirements:
       run:
         - numpy
+  # The plugin in a program that is not python: runSofa
+  - if: unix
+    then:
+      script:
+        - bash test_runsofa.sh
+      files:
+        recipe:
+          - test_runsofa.sh
+          - test_runsofa_scene.py
+      requirements:
+        run:
+          - sofa-app ${{ major_minor }}.*
+          - numpy
+  - if: osx
+    then:
+      script:
+        - bash test_macos_linkage.sh
+      files:
+        recipe:
+          - test_macos_linkage.sh
   - script:
       - cmake-package-check SofaPython3
     requirements:
