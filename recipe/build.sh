@@ -6,6 +6,10 @@ if [[ $target_platform == osx* ]] ; then
     # Dealing with modern C++ for Darwin in embedded catch library.
     # See https://conda-forge.org/docs/maintainer/knowledge_base.html#newer-c-features-with-old-sdk
     CXXFLAGS="${CXXFLAGS} -D_LIBCPP_DISABLE_AVAILABILITY"
+
+    # See patches/0002-load-libpython-on-macOS.patch
+    test -f "${PREFIX}/lib/libpython${PY_VER}.dylib"
+    CMAKE_ARGS="${CMAKE_ARGS} -DSP3_MACOS_LIBPYTHON_NAME=python${PY_VER}"
 fi
 
 # We have to manually set the Rpath for Python packages to the lib/ directory using
