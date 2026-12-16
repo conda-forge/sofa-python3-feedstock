@@ -96,19 +96,21 @@ tests:
     requirements:
       run:
         - numpy
-  # The plugin in a program that is not python: runSofa
+  # The plugin in a program that is not python, like runSofa
   - if: unix
     then:
       script:
-        - bash test_runsofa.sh
+        - ${CC} test_embed.c -o test_embed -ldl
+        - ./test_embed "${CONDA_PREFIX}/lib/libSofaPython3${SHLIB_EXT}"
       files:
         recipe:
-          - test_runsofa.sh
-          - test_runsofa_scene.py
+          - test_embed.c
+          - test_embed.py
+          - run_test_sofapython3.py
       requirements:
         run:
-          - sofa-app ${{ major_minor }}.*
           - numpy
+          - ${{ compiler('c') }}
   - if: osx
     then:
       script:
