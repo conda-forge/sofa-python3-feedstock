@@ -23,7 +23,7 @@ source:
         - patches/0002-load-libpython-on-macOS.patch
 
 build:
-  number: 5
+  number: 6
   files:
     # SofaPython3 has a weird conception of each module, both
     # as a python binding module and a SOFA component (which contain CMake config files),
