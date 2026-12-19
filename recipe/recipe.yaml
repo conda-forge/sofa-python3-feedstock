@@ -1,6 +1,6 @@
 context:
   name: sofa-python3
-  version: "26.06.00"
+  version: "26.12"
   major_minor: ${{ (version | split('.'))[:2] | join('.') }}
 
 package:
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://github.com/sofa-framework/SofaPython3/archive/refs/tags/release-v${{ major_minor }}.tar.gz
-  sha256: 880d9f1d5c34e769ccb1e006173e08b5d7c96c156147dc67a290da1142ad7d0e
+  sha256: 0f3e7440b44841e3524afbba209b816550b23749e5e9155a398b70f1d4ff9b39
 
   patches:
     # See comments in sofa conda package recipe at file
